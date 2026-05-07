@@ -26,4 +26,8 @@ post_install() {
   then
     enable_service volume-fixup.service
   fi
+  if [ "${DEVICE}" = "H700" ]
+  then
+    enable_service audio-mute.service
+  fi
 }

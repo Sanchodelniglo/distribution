@@ -1,0 +1,15 @@
+[Unit]
+Description=Mute codec DAC before shutdown to prevent speaker pop.
+After=multi-user.target
+DefaultDependencies=no
+Conflicts=shutdown.target reboot.target halt.target
+Before=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/usr/lib/autostart/quirks/platforms/H700/sleep.d/pre/003-codec
+
+[Install]
+WantedBy=multi-user.target

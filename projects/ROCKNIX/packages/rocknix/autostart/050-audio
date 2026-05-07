@@ -7,6 +7,10 @@
 
 tocon "Configuring Audio..."
 
+### Mute DAC during setup to avoid speaker pop on boot.
+### Control name is platform-specific (sun8i-codec on H700) — silent on platforms without it.
+amixer -c ${ALSA_PRIMARY_CARD:-0} -q sset DAC off 2>/dev/null
+
 STATE=$(systemctl is-active pipewire-pulse)
 if [ "${STATE}" = "inactive" ]
 then
@@ -49,3 +53,7 @@ fi
 if [ -n "/usr/sbin/quantum" ]; then
   /usr/sbin/quantum
 fi
+
+### Routing and volume settled — unmute DAC.
+sleep 0.3
+amixer -c ${ALSA_PRIMARY_CARD:-0} -q sset DAC on 2>/dev/null
